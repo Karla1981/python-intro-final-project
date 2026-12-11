@@ -78,7 +78,7 @@ def main():
         print("No data returned.")
         return
     # process_data()
-    records = process_data(data)[:20]# Gets only 5 countries [:5]
+    records = process_data(data)# Gets only 5 countries [:5]
 
     # Phase 2: Interact
     query = input("Enter a region to filter by: ").strip()
