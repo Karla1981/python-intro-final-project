@@ -1,17 +1,16 @@
-# [Project Title]
+# Python Intro Final Project - Filter Countries by Region 
 
 A brief one- or two-sentence description of what this program does.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [RESTCOUNTRIES](API_URL = "https://api.restcountries.com/countries/v5") API.
 
 ## Installation
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/python-intro-final-project.git
-   cd python-intro-final-project
+   git clone Code-the-Dream-School/python-intro-final-project
    ```
 
 2. Create and activate a virtual environment:
@@ -29,14 +28,14 @@ This project uses the [API Name](https://api-url-here.com) API.
 ## Usage
 
 ```bash
-python main.py
+python3 main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+Describe what happens when the program runs — what prompt(s) appear and what the user can do. When run $python3 main.py the user will be promted to entered a region to list all countries on that region and the user will see the country, capital, region and area for each country. If there's no countries then it will let the user that there's no countries on that region.
 
 ## CLI Interactions
 
 Describe each interaction your CLI supports. For example:
-
+- My project only filters by region.
 - **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+
