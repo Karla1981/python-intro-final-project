@@ -1,3 +1,4 @@
+import csv
 import os
 import requests
 
@@ -33,6 +34,7 @@ def fetch_data():
         return []
     
     return records
+
 # Process data function
 def process_data(data):
     # data is a list or a nested dict 
@@ -52,45 +54,92 @@ def process_data(data):
         })
     return result
 
+# create save_to_csv() to save the records to countries.csv
+def save_to_csv(process_data, filename="countries.csv"):
+    if not process_data:
+        print("No data to save.")
+        return
+    
+    headers = ["name", "capital", "region", "area"]
+    with open(
+        filename, mode="w", encoding="utf-8", newline=""
+    ) as file:
+        writer = csv.DictWriter(file, fieldnames=headers)
+        writer.writeheader()
+        writer.writerows(process_data)
+    print(f"Saved {len(process_data)} countries to {filename}")
+
+# create load_from_csv() this will read countries.csv back into python
+def load_from_csv(filename="countries.csv"):
+    countries = []
+    with open(filename, mode="r", encoding="utf-8",newline="") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            row["area"] = float(row["area"])
+            countries.append(row)
+    return countries
 
 # Display result function
 def display_results(results, query):
+    query = query.strip().lower()
     # Print results to the terminal in a readable format.
-    results = [r for r in results if r.get("region", "").lower() == query]
+    results = [r for r in results if r.get("region", "").strip().lower() == query]
     if not results:
         print(f"No results found for {query}.")#{query}
+
         return
     print(f"\n{len(results)} result(s) found:")
-    print("-" * 30)
+    print("-" * 40)
 
     for r in results:# name capital region area
         print(f" Country:    {r['name']}")
         print(f" Capital:    {r.get('capital', 'N/A')}")
         print(f" Region:     {r.get('region', 'Unknown')}")
         print(f" Area:       {r.get('area') or 0:,}")
-        print("-" * 30)
+        print("-" * 40)
 
 # Main function - display evething here
 def main():
-    # Phase 1: fetch and process
-    data = fetch_data()
-    if not data:
-        print("No data returned.")
-        return
-    # process_data()
-    records = process_data(data)# Gets only 5 countries [:5]
+    # main
+    csv_file = "countries.csv"
 
-    # Phase 2: Interact
+    if os.path.exists(csv_file) and os.path.getsize(csv_file) > 0:
+        records = load_from_csv(csv_file)
+    else:
+        data = fetch_data()
+        if not data:
+            print("No data returned from API.")
+            return
+        records = process_data(data)
+        save_to_csv(records, csv_file)
+    
     query = input("Enter a region to filter by: ").strip()
     if not query:
         print("Please enter a value.")
         return
-    
-    # Handles cases where an input is upper case or all upper case, changes them to lower case and stores them in 'results' 
-    results = [r for r in records if r.get("region", "").lower() == query.lower()]
 
-    #print display_results()
-    display_results(results, query)
+    
+    display_results(records, query)
     
 if __name__ == "__main__":
     main()
+
+# Phase 1: fetch and process
+    #data = fetch_data()
+    #if not data:
+        #print("No data returned.")
+        #return
+    # process_data()
+    ##records = process_data(data)# Gets only 5 countries [:5]
+
+    # Phase 2: Interact
+    #query = input("Enter a region to filter by: ").strip()
+    #if not query:
+        #print("Please enter a value.")
+        #return
+    
+    # Handles cases where an input is upper case or all upper case, changes them to lower case and stores them in 'results' 
+    #results = [r for r in records if r.get("region", "").lower() == query.lower()]
+
+    #print display_results()
+   # display_results(results, query)
