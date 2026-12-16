@@ -56,7 +56,7 @@ def process_data(data):
             continue
 
         result.append({
-            "name": names.strip(),
+            "name": name.strip(),
             "capital": capital.strip(),
             "region": region.strip(),
             "area": km,

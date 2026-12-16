@@ -39,5 +39,11 @@ Describe what happens when the program runs — what prompt(s) appear and what t
 
 Describe each interaction your CLI supports. For example:
 - My project only filters by region.
-- **Filter by region** — enter a region name to see all matching records
+- **Filter by region** — enter a region name (for example, Asia or Africa)to see all matching records
+
+## Data cleaning 
+name is extracted from names.common and used .strip() to remove extra whitespace.
+capital etracted from capitals[0].name, used .strip() to remove whitespace.
+region is extracted from region, used .strip() to remove whitespace.
+area is extracted from area.kilometers, areas that are missing or are less or equal to zero are excluded. 
 
