@@ -39,7 +39,7 @@ def fetch_data():
 def process_data(data):
     # data is a list or a nested dict 
     records = data if isinstance(data, list) else data.get("data", {}).get("objects", [])
-    result = []
+    result = []# creates an empty list that will hold each clean country dict as the loop runs.
 
     for record in records:
         capitals = record.get("capitals") or []
