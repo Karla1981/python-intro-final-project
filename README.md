@@ -2,7 +2,7 @@
 
 A brief one- or two-sentence description of what this program does.
 This program filters the countries by region. It will list the city (name), capital, region and the area. 
-I did the cvs file, option B.
+I did the cvs file, option B.git 
 ## API
 
 This project uses the [RESTCOUNTRIES](API_URL = "https://api.restcountries.com/countries/v5") API.
