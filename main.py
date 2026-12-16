@@ -46,11 +46,20 @@ def process_data(data):
         names = record.get("names") or {}
         area = record.get("area") or {}
 
+        name = names.get("common")
+        capital = capitals[0].get("name") if capitals else None
+        region = record.get("region")
+        km = area.get("kilometers")
+
+        # Filter out records with invalid dat or missing field
+        if not name or not capital or not region or not km or km <= 0:
+            continue
+
         result.append({
-            "name": names.get("common", "Unknown"),
-            "capital": capitals[0].get("name", "N/A") if capitals else "N/A",
-            "region": record.get("region", "Unknown"),
-            "area": area.get("kilometers", 0),
+            "name": names.strip(),
+            "capital": capital.strip(),
+            "region": region.strip(),
+            "area": km,
         })
     return result
 
@@ -123,23 +132,3 @@ def main():
     
 if __name__ == "__main__":
     main()
-
-# Phase 1: fetch and process
-    #data = fetch_data()
-    #if not data:
-        #print("No data returned.")
-        #return
-    # process_data()
-    ##records = process_data(data)# Gets only 5 countries [:5]
-
-    # Phase 2: Interact
-    #query = input("Enter a region to filter by: ").strip()
-    #if not query:
-        #print("Please enter a value.")
-        #return
-    
-    # Handles cases where an input is upper case or all upper case, changes them to lower case and stores them in 'results' 
-    #results = [r for r in records if r.get("region", "").lower() == query.lower()]
-
-    #print display_results()
-   # display_results(results, query)
